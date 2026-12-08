@@ -27,12 +27,12 @@ Saya berfokus pada pengembangan perangkat lunak *end-to-end* yang memadukan kean
 
 | Proyek | Peran & Lingkup | Stack Teknologi | Dampak & Metrik Teruji |
 | :--- | :--- | :--- | :--- |
-| **Motaris** *(repositori privat)* | Full-Stack & System Analyst | Laravel 13, MySQL 8, Tailwind v4 | Sistem POS & Bengkel multi-tier pricing; **57 skenario PHPUnit 100% Pass**; skor UAT **96,6%**; transaksi kasir **< 30 detik**. |
+| **[Motaris](https://github.com/DavidTimoteus/Motaris)** | Full-Stack & System Analyst | Laravel 13, MySQL 8, Tailwind v4 | Sistem POS & Bengkel multi-tier pricing; **57 skenario PHPUnit 100% Pass**; skor UAT **96,6%**; transaksi kasir **< 30 detik**. |
 | **LMS PKPA** | Full-Stack Web Intern | Next.js, Redux, Laravel REST API | Platform pelatihan hukum PT Inline Indonesia Group; SSR & modular Redux state; CDN & CORS security optimization. |
-| **[MyDuit](https://github.com/DavidTimoteus/MyDuit)** | Full-Stack Developer | PWA, JavaScript, Gemini AI OCR | Ekosistem pencatatan keuangan offline-first; integrasi Google Gemini AI Vision untuk ekstraksi nominal struk belanja otomatis. |
+| **[PWA-MyDuit](https://github.com/DavidTimoteus/PWA-MyDuit)** | Full-Stack Developer | PWA, JavaScript, Gemini AI OCR | Ekosistem pencatatan keuangan offline-first; integrasi Google Gemini AI Vision untuk ekstraksi nominal struk belanja otomatis. |
 | **Duit Tracker** | Full-Stack Developer | Laravel 10, MySQL | Proyek akhir Studi Independen MSIB Batch 6 Gamelab.ID; **Skor Capstone 90 / 100**. |
 | **Route Wise** | Mobile Developer | Flutter, Dart, Odoo ERP, Figma | Aplikasi rekomendasi rute perjalanan terintegrasi data logistik ERP secara *real-time*. |
-| **[jhar-ajharan](https://github.com/DavidTimoteus/jhar-ajharan)** | Creator & Developer | PWA, TypeScript | Simulator CAT CPNS/BUMN client-side offline dengan *Tiered Tactical Hints*. |
+| **[Jhâr-Ajhârân](https://github.com/DavidTimoteus/Jhar-Ajharan)** | Creator & Developer | PWA, JavaScript, Python | Simulator CAT CPNS/BUMN client-side offline dengan *Tiered Tactical Hints*. |
 
 ---
 
@@ -52,7 +52,7 @@ Saya berfokus pada pengembangan perangkat lunak *end-to-end* yang memadukan kean
 ## 🎨 Arsitektur Desain Portofolio
 
 Berbeda dengan portofolio template kartu generik (*AI-slop*), situs ini dirancang menggunakan bahasa visual **Swiss Hairline Grid × Obsidian Crimson**:
-- **Zero Card Bloat:** Memanfaatkan garis arsitektural presisi (`1px solid var(--line)`) dengan tipografi kuat (*Space Grotesk, Plus Jakarta Sans*, monospace sistem, serta *Instrument Serif* sebagai aksen signature).
+- **Zero Card Bloat:** Memanfaatkan garis arsitektural presisi (`1px solid var(--line)`) dengan tipografi kuat (*Space Grotesk, Plus Jakarta Sans, IBM Plex Mono*).
 - **Interactive Project Accordion Ledger:** Eksplorasi 6 studi kasus dengan animasi buka-tutup CSS Grid yang halus.
 - **Split-Stage Certificate Inspector:** Pengunjung dapat menguji dokumen asli 2 halaman (sertifikat & transkrip nilai) beserta zoom layar penuh resolusi tinggi.
 - **Single-Column ATS CV Engine:** Terintegrasi modal CV dwibahasa (EN/ID) format ATS standar Harvard yang dapat diunduh (PDF) atau dicetak langsung via browser (`window.print()`).
@@ -66,16 +66,6 @@ Saya terbuka untuk peluang karir penuh waktu (*Full-Time*), kontrak, maupun proy
 
 - 💼 **LinkedIn:** [linkedin.com/in/davidtimoteus](https://www.linkedin.com/in/davidtimoteus)
 - 🐙 **GitHub:** [github.com/DavidTimoteus](https://github.com/DavidTimoteus)
-- ✉️ **Email:** [kconkdeveloper@gmail.com](mailto:kconkdeveloper@gmail.com)
+- ✉️ **Email:** [detimotea@gmail.com](mailto:detimotea@gmail.com)
 - 📱 **WhatsApp / Telp:** [+62 895-3184-0050](https://wa.me/6289531840050)
 - 📍 **Domisili:** Sumenep & Malang, Jawa Timur, Indonesia
-
----
-
-## 🛠️ Catatan Engineering
-
-- **Sumber data tunggal (bagian dinamis):** profil, sertifikasi, dan repositori fallback berada di [`assets/data/site-data.js`](assets/data/site-data.js). Nama/URL repo diverifikasi terhadap GitHub API, bukan ditebak. Konten HTML statis, metadata SEO, dan PDF CV belum dibaca dari file ini.
-- **Quality gate:** jalankan `npm test` untuk memeriksa sintaks JS, tautan/aset internal, id duplikat, anggaran font, konsistensi email, dan urutan konten. Workflow `.github/workflows/ci.yml` menjalankannya pada setiap pull request.
-- **Keamanan deployment:** situs produksi menggunakan GitHub Pages, yang tidak mengizinkan custom response header. `vercel.json` tidak berlaku di produksi dan dipertahankan hanya sebagai konfigurasi cadangan jika deployment dipindah. CSP di `index.html` adalah fallback; `frame-ancestors` sengaja tidak ditulis karena diabaikan pada meta CSP.
-- **Motion & aksesibilitas:** custom cursor dan jam real-time dihapus, ticker tidak bergerak otomatis, reduced motion dihormati, skip link tersedia, dan ketiga modal memiliki focus trap serta `inert` pada latar.
-- **Tema:** pemilih tema kini eksplisit (Obsidian Crimson / Velvet Crimson / Swiss Paper & Red), bukan klik berurutan.

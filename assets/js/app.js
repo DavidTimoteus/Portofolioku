@@ -14,59 +14,6 @@
   'use strict';
 
   /* ==========================================================================
-     0. MODAL ACCESSIBILITY CONTROLLER (focus trap, inert, focus restore)
-     ========================================================================== */
-  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
-  let lastFocusedElement = null;
-
-  function backgroundRegions() {
-    return [
-      document.getElementById('main-content'),
-      document.querySelector('.topbar'),
-      document.querySelector('.ed-footer'),
-    ].filter(Boolean);
-  }
-
-  function activateModal(overlay) {
-    if (!overlay) return;
-    lastFocusedElement = document.activeElement;
-    overlay.classList.add('is-open');
-    document.body.classList.add('has-modal');
-    backgroundRegions().forEach((el) => { el.inert = true; });
-    const target = overlay.querySelector(FOCUSABLE);
-    if (target) target.focus();
-  }
-
-  function deactivateModal(overlay) {
-    if (!overlay) return;
-    overlay.classList.remove('is-open');
-    document.body.classList.remove('has-modal');
-    backgroundRegions().forEach((el) => { el.inert = false; });
-    if (lastFocusedElement && document.contains(lastFocusedElement)) lastFocusedElement.focus();
-  }
-
-  function trapFocus(e, overlay) {
-    const items = Array.from(overlay.querySelectorAll(FOCUSABLE))
-      .filter((el) => !el.hasAttribute('hidden') && el.offsetParent !== null);
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  function escapeHtml(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-    })[ch]);
-  }
-
-  /* ==========================================================================
      1. SCROLL PROGRESS LINE & ACTIVE SECTION SCROLL-SPY
      ========================================================================== */
   const topbar = document.querySelector('.topbar');
@@ -98,15 +45,56 @@
       }
     }
     navLinks.forEach((link) => {
-      const isActive = link.getAttribute('href') === activeSectionId;
-      link.classList.toggle('is-active', isActive);
-      if (isActive) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+      link.classList.toggle('is-active', link.getAttribute('href') === activeSectionId);
     });
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ==========================================================================
+     2. CUSTOM MAGNETIC CURSOR FOLLOWER (DESKTOP ONLY)
+     ========================================================================== */
+  const cursorDot = document.getElementById('cursor-dot');
+  const cursorRing = document.getElementById('cursor-ring');
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (isFinePointer && cursorDot && cursorRing) {
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      },
+      { passive: true }
+    );
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.transform = `translate(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateRing);
+    }
+    requestAnimationFrame(animateRing);
+
+    const interactiveSelector = 'a, button, .cert-canvas-frame, .ledger-row';
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        cursorRing.classList.add('is-active');
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        cursorRing.classList.remove('is-active');
+      }
+    });
+  }
 
   /* ==========================================================================
      3. MOBILE NAVIGATION DRAWER
@@ -129,7 +117,7 @@
   }
 
   /* ==========================================================================
-     4. EXPLICIT THEME SELECTOR (menu dengan 3 opsi)
+     4. CRIMSON EDITORIAL THEME SWITCHER
      ========================================================================== */
   const themes = [
     { id: 'obsidian-crimson', label: 'Obsidian Crimson' },
@@ -138,67 +126,30 @@
   ];
   const themeSwitchBtn = document.getElementById('theme-switch-btn');
   const themeLabel = document.getElementById('theme-label');
-  const themeMenu = document.getElementById('theme-menu');
-  const themeMenuItems = Array.from(document.querySelectorAll('[data-theme-id]'));
 
-  function applyTheme(themeId, persist) {
-    const theme = themes.find((t) => t.id === themeId) || themes[0];
-    document.documentElement.setAttribute('data-theme', theme.id);
-    if (themeLabel) themeLabel.textContent = theme.label;
-    themeMenuItems.forEach((item) => {
-      item.setAttribute('aria-checked', String(item.getAttribute('data-theme-id') === theme.id));
-    });
-    if (persist) {
-      try {
-        localStorage.setItem('dt_editorial_theme', theme.id);
-      } catch (_) {
-        /* localStorage tidak tersedia; tema tetap diterapkan untuk sesi ini. */
-      }
-    }
-  }
-
-  let savedTheme = null;
+  let currentThemeIdx = 0;
   try {
-    savedTheme = localStorage.getItem('dt_editorial_theme');
-  } catch (_) {
-    /* localStorage tidak tersedia; gunakan tema default. */
-  }
-  applyTheme(savedTheme || themes[0].id, false);
-
-  function setThemeMenuOpen(open) {
-    if (!themeMenu || !themeSwitchBtn) return;
-    themeMenu.hidden = !open;
-    themeSwitchBtn.setAttribute('aria-expanded', String(open));
-    if (open && themeMenuItems[0]) themeMenuItems[0].focus();
-  }
+    const savedTheme = localStorage.getItem('dt_editorial_theme');
+    const foundIdx = themes.findIndex((t) => t.id === savedTheme);
+    if (foundIdx !== -1) {
+      currentThemeIdx = foundIdx;
+      document.documentElement.setAttribute('data-theme', themes[currentThemeIdx].id);
+      if (themeLabel) themeLabel.textContent = themes[currentThemeIdx].label;
+    }
+  } catch (_) {}
 
   if (themeSwitchBtn) {
     themeSwitchBtn.addEventListener('click', () => {
-      setThemeMenuOpen(themeMenu ? themeMenu.hidden : false);
+      currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+      const nextTheme = themes[currentThemeIdx];
+      document.documentElement.setAttribute('data-theme', nextTheme.id);
+      if (themeLabel) themeLabel.textContent = nextTheme.label;
+      try {
+        localStorage.setItem('dt_editorial_theme', nextTheme.id);
+      } catch (_) {}
+      showToast(`Tema aktif: ${nextTheme.label}`);
     });
   }
-  themeMenuItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      applyTheme(item.getAttribute('data-theme-id'), true);
-      setThemeMenuOpen(false);
-      if (themeSwitchBtn) themeSwitchBtn.focus();
-    });
-  });
-  if (themeMenu) {
-    themeMenu.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      e.preventDefault();
-      const idx = themeMenuItems.indexOf(document.activeElement);
-      const step = e.key === 'ArrowDown' ? 1 : -1;
-      const next = themeMenuItems[(idx + step + themeMenuItems.length) % themeMenuItems.length];
-      if (next) next.focus();
-    });
-  }
-  document.addEventListener('click', (e) => {
-    if (themeMenu && !themeMenu.hidden && !e.target.closest('.theme-picker')) {
-      setThemeMenuOpen(false);
-    }
-  });
 
   /* ==========================================================================
      5. INTERACTIVE PROJECT ACCORDION LEDGER
@@ -221,8 +172,62 @@
   /* ==========================================================================
      6. INTERACTIVE SPLIT-STAGE CERTIFICATE INSPECTOR + ZOOM MODAL
      ========================================================================== */
-  const CERTIFICATES =
-    (globalThis.DT_SITE_DATA && globalThis.DT_SITE_DATA.certifications) || {};
+  const CERTIFICATES = {
+    bnsp: {
+      issuer: 'BADAN NASIONAL SERTIFIKASI PROFESI (BNSP) · LSP TEKNOLOGI DIGITAL',
+      title: 'Sertifikat Kompetensi — Junior Web Developer',
+      reg: 'No. Sertifikat: 62090 2513 3 0110805 2024 · No. Reg: TIK 1565 33316 2024 · Berlaku s/d Okt 2027',
+      desc: 'Pengakuan kompetensi negara (BNSP) untuk kualifikasi Pengembang Web Pratama (Junior Web Developer). Mencakup penguasaan implementasi User Interface, eksekusi perintah pemrograman, organisasi struktur fungsi/file, penulisan kode sesuai guidelines, pemrograman terstruktur, dan pemanfaatan library pre-existing.',
+      pages: [
+        { label: 'Hal 1: Sertifikat BNSP', src: 'assets/img/certs/bnsp-jwd.webp' },
+        { label: 'Hal 2: 6 Unit SKKNI', src: 'assets/img/certs/bnsp-units.webp' },
+      ],
+    },
+    vsga: {
+      issuer: 'KEMENTERIAN KOMINFO RI × POLITEKNIK NEGERI MALANG',
+      title: 'Vocational School Graduate Academy (VSGA) — Web Developer (436 Jam)',
+      reg: 'No: 1938970840-34/VSGA/BLSDM.Kominfo/2024 · Nilai Rata-Rata: 91,01 (Predikat A) · Top 2 Capstone Winner',
+      desc: 'Pelatihan intensif 436 jam pelajaran (setara 20 SKS) yang mencakup 13 mata pelatihan teknis dan soft skills pengembangan aplikasi web. Meraih nilai rata-rata 91,01 (Predikat A) serta dinobatkan sebagai TOP 2 Team pada VSGA Competition Capstone Project "WEB Developer" 2024.',
+      pages: [
+        { label: 'Hal 1: Sertifikat Kominfo', src: 'assets/img/certs/dts-vsga.webp' },
+        { label: 'Hal 2: Transkrip Nilai (91,01 / A)', src: 'assets/img/certs/transkrip-dts.webp' },
+      ],
+    },
+    msib: {
+      issuer: 'KEMENDIKBUDRISTEK × PT EDUCA SISFOMEDIA INDONESIA (GAMELAB.ID)',
+      title: 'MSIB Batch 6 — Web Fullstack Developer (900 Jam Studi Independen)',
+      reg: 'ID Kegiatan: 7459808 · Sertifikat: GL9965718018 · 16 Feb – 30 Jun 2024',
+      desc: 'Menyelesaikan 900 jam Studi Independen Bersertifikat Kampus Merdeka sebagai Web Fullstack Developer. Berperan sebagai Team Lead pada proyek Zora Stamp dan Full-Stack Developer pada proyek Duit Tracker dengan skor proyek akhir (270 jam) sebesar 90 / 100.',
+      pages: [
+        { label: 'Hal 1: Sertifikat MSIB Batch 6', src: 'assets/img/certs/msib-gamelab.webp' },
+        { label: 'Hal 2: Rapor Kompetensi (900 Jam)', src: 'assets/img/certs/msib-transkrip.webp' },
+      ],
+    },
+    toeic: {
+      issuer: 'EDUCATIONAL TESTING SERVICE (ETS) · INTERNATIONAL TEST CENTER',
+      title: 'Official TOEIC Listening & Reading Score Report — Skor 600',
+      reg: 'Result No: 1854917 · Listening: 370 · Reading: 230 · Total: 600 (Tanggal Uji: 12 Agu 2025)',
+      desc: 'Sertifikasi kemampuan komunikasi Bahasa Inggris internasional resmi ETS TOEIC yang diselenggarakan di Politeknik Negeri Malang dengan skor total 600 (Listening 370, Reading 230), mendukung kolaborasi teknis dan dokumentasi perangkat lunak berbahasa Inggris.',
+      pages: [{ label: 'Dokumen Skor Resmi ETS TOEIC', src: 'assets/img/certs/toeic-600.webp' }],
+    },
+    flutter: {
+      issuer: 'HIMPUNAN MAHASISWA TEKNIK INFORMATIKA UTY × BISA AI',
+      title: 'Workshop: Build Your First App with Flutter and Firebase',
+      reg: 'No. Sertifikat: 2021/1139/37700 · Pengembangan Aplikasi Mobile Lintas Platform',
+      desc: 'Pelatihan praktis arsitektur widget Flutter (Dart) dan integrasi layanan cloud Firebase, menjadi fondasi pengembangan proyek aplikasi mobile rekomendasi rute Route Wise.',
+      pages: [{ label: 'Sertifikat Flutter & Firebase', src: 'assets/img/certs/flutter-firebase.webp' }],
+    },
+    aiconic: {
+      issuer: 'POLITEKNIK NEGERI MALANG × BATANGAS STATE UNIVERSITY × PORT MALAYSIA',
+      title: 'AICONIC International Program & Seminar Nasional Teknologi Informasi',
+      reg: 'No: 13005/PL2/PK.01.02/2026 · Partisipasi Akademik Internasional & Industri IT',
+      desc: 'Partisipasi aktif dalam forum internasional AICONIC bersama perguruan tinggi mitra Asia Tenggara serta seminar pengembangan karir dan arsitektur industri perangkat lunak bersama praktisi Sevima.',
+      pages: [
+        { label: 'Dokumen 1: AICONIC International', src: 'assets/img/certs/aiconic-intl.webp' },
+        { label: 'Dokumen 2: Seminar IT Sevima', src: 'assets/img/certs/sevima-it.webp' },
+      ],
+    },
+  };
 
   const certSelectorBtns = Array.from(document.querySelectorAll('.cert-selector-btn'));
   const certStageIssuer = document.getElementById('cert-stage-issuer');
@@ -311,12 +316,14 @@
     if (zoomModalCaption) {
       zoomModalCaption.textContent = `${cert.title} (${page.label})`;
     }
-    activateModal(zoomModalOverlay);
+    zoomModalOverlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
   }
 
   function closeZoomModal() {
     if (!zoomModalOverlay) return;
-    deactivateModal(zoomModalOverlay);
+    zoomModalOverlay.classList.remove('is-open');
+    document.body.style.overflow = '';
   }
 
   if (certZoomTrigger) certZoomTrigger.addEventListener('click', openZoomModal);
@@ -341,12 +348,14 @@
 
   function openAtsModal() {
     if (!atsModalOverlay) return;
-    activateModal(atsModalOverlay);
+    atsModalOverlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
   }
 
   function closeAtsModal() {
     if (!atsModalOverlay) return;
-    deactivateModal(atsModalOverlay);
+    atsModalOverlay.classList.remove('is-open');
+    document.body.style.overflow = '';
   }
 
   openAtsBtns.forEach((btn) => btn.addEventListener('click', openAtsModal));
@@ -365,8 +374,8 @@
         b.classList.toggle('action-btn--primary', b === btn);
       });
       if (atsSheetEn && atsSheetId) {
-        atsSheetEn.classList.toggle('is-hidden', lang !== 'en');
-        atsSheetId.classList.toggle('is-hidden', lang !== 'id');
+        atsSheetEn.style.display = lang === 'en' ? 'block' : 'none';
+        atsSheetId.style.display = lang === 'id' ? 'block' : 'none';
       }
     });
   });
@@ -387,8 +396,56 @@
   /* ==========================================================================
      8. LIVE GITHUB REPOSITORIES TELEMETRY (@DavidTimoteus)
      ========================================================================== */
-  const FALLBACK_REPOS =
-    (globalThis.DT_SITE_DATA && globalThis.DT_SITE_DATA.repositories) || [];
+  const FALLBACK_REPOS = [
+    {
+      name: 'Motaris',
+      description:
+        'Sistem Informasi Operasional Bengkel & POS Multi-Tier pada Bengkel Penarukan Motor (Laravel 13, MySQL 8, Tailwind v4).',
+      language: 'PHP / Blade',
+      updated: '2026',
+      html_url: 'https://github.com/DavidTimoteus/Motaris',
+    },
+    {
+      name: 'PWA-MyDuit',
+      description:
+        'Aplikasi pencatatan keuangan pribadi Offline-First PWA terintegrasi dengan ekstraksi struk Google Gemini AI.',
+      language: 'JavaScript',
+      updated: '2026',
+      html_url: 'https://github.com/DavidTimoteus/PWA-MyDuit',
+    },
+    {
+      name: 'Jhar-Ajharan',
+      description:
+        'Platform latihan simulasi ujian CAT CPNS & BUMN Offline-First dengan sistem Tiered Tactical Hints.',
+      language: 'Python / JS',
+      updated: '2025',
+      html_url: 'https://github.com/DavidTimoteus/Jhar-Ajharan',
+    },
+    {
+      name: 'Duit-Tracker',
+      description:
+        'Proyek akhir MSIB Batch 6 Gamelab.ID — Aplikasi web manajemen arus kas personal & dasbor admin berbasis Laravel 10 & MySQL.',
+      language: 'PHP / Laravel',
+      updated: '2024',
+      html_url: 'https://github.com/DavidTimoteus/Duit-Tracker',
+    },
+    {
+      name: 'Zora_Stamp',
+      description:
+        'Aplikasi web responsif layanan percetakan stempel digital hasil slicing Figma menggunakan HTML5, CSS3, dan SASS.',
+      language: 'SCSS / HTML5',
+      updated: '2024',
+      html_url: 'https://github.com/DavidTimoteus/Zora_Stamp',
+    },
+    {
+      name: 'Sistem-Informasi-Akademik-VSGA',
+      description:
+        'Proyek Capstone Top 2 VSGA Digital Talent Scholarship Kominfo 2024 berbasis Laravel & MySQL.',
+      language: 'PHP / Laravel',
+      updated: '2024',
+      html_url: 'https://github.com/DavidTimoteus',
+    },
+  ];
 
   const repoContainer = document.getElementById('github-repos-container');
   const ghSyncStatus = document.getElementById('gh-sync-status');
@@ -399,20 +456,19 @@
       .slice(0, 6)
       .map(
         (r) => `
-        <a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener noreferrer" class="repo-cell spotlight-surface">
+        <a href="${r.html_url}" target="_blank" rel="noopener" class="repo-cell spotlight-surface">
           <div>
-            <div class="repo-cell-head">
-              <strong class="repo-name">${escapeHtml(r.name)}</strong>
-              <span class="repo-arrow" aria-hidden="true">↗</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
+              <strong style="font-family: var(--font-display); font-size: 1.02rem; color: var(--ink);">${r.name}</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--red-bright);">↗</span>
             </div>
-            <p class="repo-desc">${escapeHtml(
-              r.description ||
-              'Repositori pengembangan perangkat lunak oleh David Timoteus.'
-            )}</p>
+            <p style="font-size: 0.85rem; color: var(--ink-2); line-height: 1.55;">
+              ${r.description || 'Repositori pengembangan perangkat lunak oleh David Timoteus.'}
+            </p>
           </div>
-          <div class="repo-meta">
-            <span>● ${escapeHtml(r.language || 'Code')}</span>
-            <span>${escapeHtml(r.updated || 'Verified')}</span>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 0.65rem;">
+            <span>● ${r.language || 'Code'}</span>
+            <span>${r.updated || 'Verified'}</span>
           </div>
         </a>
       `
@@ -422,54 +478,34 @@
 
   renderRepos(FALLBACK_REPOS);
 
-  let ghLoaded = false;
-  function loadGithubRepos() {
-    if (ghLoaded) return;
-    ghLoaded = true;
-    fetch('https://api.github.com/users/DavidTimoteus/repos?sort=updated&per_page=8')
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('GitHub API status ' + res.status))))
-      .then((data) => {
-        if (!Array.isArray(data) || data.length === 0) return;
-        const mapped = data
-          .filter((d) => !d.fork)
-          .slice(0, 6)
-          .map((d) => ({
-            name: d.name,
-            description:
-              d.description ||
-              (FALLBACK_REPOS.find((f) => f.name.toLowerCase() === d.name.toLowerCase()) || {}).description ||
-              'Repositori publik pada akun GitHub @DavidTimoteus.',
-            language: d.language || 'Full-Stack',
-            updated: new Date(d.updated_at).toLocaleDateString('id-ID', {
-              month: 'short',
-              year: 'numeric',
-            }),
-            html_url: d.html_url,
-          }));
-        if (mapped.length > 0) {
-          renderRepos(mapped);
-          if (ghSyncStatus) ghSyncStatus.textContent = 'Tersinkronisasi langsung dengan GitHub API';
-        }
-      })
-      .catch(() => {
-        if (ghSyncStatus) ghSyncStatus.textContent = 'Menampilkan arsip repositori terverifikasi';
-      });
-  }
-
-  if ('IntersectionObserver' in window && repoContainer) {
-    const repoObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          loadGithubRepos();
-          repoObserver.disconnect();
-        }
-      },
-      { rootMargin: '200px 0px' }
-    );
-    repoObserver.observe(repoContainer);
-  } else {
-    loadGithubRepos();
-  }
+  fetch('https://api.github.com/users/DavidTimoteus/repos?sort=updated&per_page=8')
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('GitHub API status ' + res.status))))
+    .then((data) => {
+      if (!Array.isArray(data) || data.length === 0) return;
+      const mapped = data
+        .filter((d) => !d.fork)
+        .slice(0, 6)
+        .map((d) => ({
+          name: d.name,
+          description:
+            d.description ||
+            (FALLBACK_REPOS.find((f) => f.name.toLowerCase() === d.name.toLowerCase()) || {}).description ||
+            'Repositori publik pada akun GitHub @DavidTimoteus.',
+          language: d.language || 'Full-Stack',
+          updated: new Date(d.updated_at).toLocaleDateString('id-ID', {
+            month: 'short',
+            year: 'numeric',
+          }),
+          html_url: d.html_url,
+        }));
+      if (mapped.length > 0) {
+        renderRepos(mapped);
+        if (ghSyncStatus) ghSyncStatus.textContent = 'Tersinkronisasi langsung dengan GitHub API';
+      }
+    })
+    .catch(() => {
+      if (ghSyncStatus) ghSyncStatus.textContent = 'Menampilkan arsip repositori terverifikasi';
+    });
 
   /* ==========================================================================
      9. CLIPBOARD COPY & SCROLL REVEAL OBSERVER
@@ -649,6 +685,28 @@
     });
   });
 
+  // 10E. Live WIB Clock (Jakarta / Malang / Sumenep Timezone)
+  const wibClockHero = document.getElementById('wib-clock-hero');
+  const wibClockFooter = document.getElementById('wib-clock-footer');
+  const wibFormatter = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+
+  function updateWibClock() {
+    const nowStr = wibFormatter.format(new Date()).replace(/\./g, ':');
+    if (wibClockHero) wibClockHero.textContent = `${nowStr.slice(0, 5)} WIB`;
+    if (wibClockFooter) wibClockFooter.textContent = `${nowStr} WIB`;
+  }
+
+  if (wibClockHero || wibClockFooter) {
+    updateWibClock();
+    setInterval(updateWibClock, 1000);
+  }
+
   // 10F. Command Palette Modal (⌘K / Ctrl+K)
   const cmdOverlay = document.getElementById('cmd-modal-overlay');
   const cmdSearchInput = document.getElementById('cmd-search-input');
@@ -721,13 +779,13 @@
       run: () => document.getElementById('keahlian')?.scrollIntoView({ behavior: 'smooth' }),
     },
     {
-      label: 'Salin Email Resmi (kconkdeveloper@gmail.com)',
+      label: 'Salin Email Resmi (detimotea@gmail.com)',
       tag: 'KONTAK',
-      keywords: 'email mail kontak kconkdeveloper salin copy',
+      keywords: 'email mail kontak detimotea salin copy',
       run: () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('kconkdeveloper@gmail.com').then(() => {
-            showToast('Tersalin: kconkdeveloper@gmail.com');
+          navigator.clipboard.writeText('detimotea@gmail.com').then(() => {
+            showToast('Tersalin: detimotea@gmail.com');
           });
         }
       },
@@ -756,7 +814,7 @@
 
     if (filteredCmds.length === 0) {
       cmdList.innerHTML =
-        '<div class="cmd-empty">Tidak ada aksi yang cocok.</div>';
+        '<div style="padding: 1.25rem; text-align: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3);">Tidak ada aksi yang cocok.</div>';
       return;
     }
 
@@ -788,7 +846,8 @@
 
   function openCmdModal() {
     if (!cmdOverlay) return;
-    activateModal(cmdOverlay);
+    cmdOverlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
     cmdSelectedIdx = 0;
     if (cmdSearchInput) {
       cmdSearchInput.value = '';
@@ -799,7 +858,8 @@
 
   function closeCmdModal() {
     if (!cmdOverlay) return;
-    deactivateModal(cmdOverlay);
+    cmdOverlay.classList.remove('is-open');
+    document.body.style.overflow = '';
   }
 
   if (cmdTriggerBtn) cmdTriggerBtn.addEventListener('click', openCmdModal);
@@ -838,13 +898,6 @@
   }
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
-      const openModal = [atsModalOverlay, zoomModalOverlay, cmdOverlay].find(
-        (overlay) => overlay && overlay.classList.contains('is-open')
-      );
-      if (openModal) trapFocus(e, openModal);
-      return;
-    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (cmdOverlay?.classList.contains('is-open')) {
