@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Fallback GitHub Pages: tidak ada custom response header. frame-ancestors tidak didukung pada meta CSP. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>David Timoteus | Full-Stack Web &amp; Mobile Developer — Portofolio &amp; CV ATS</title>
   <meta name="description" content="Portofolio resmi David Timoteus Arya Bakti Pamungkas — Full-Stack Web & Mobile Developer, lulusan D-IV Sistem Informasi Bisnis Politeknik Negeri Malang (IPK 3.82/4.00), tersertifikasi BNSP Junior Web Developer & Top 2 Capstone VSGA Kominfo." />
   <meta name="author" content="David Timoteus Arya Bakti Pamungkas" />
@@ -26,20 +28,34 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/main.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "David Timoteus Arya Bakti Pamungkas",
+    "url": "https://davidtimoteus.github.io/Portofolioku/",
+    "jobTitle": "Full-Stack Web & Mobile Engineer",
+    "email": "mailto:kconkdeveloper@gmail.com",
+    "sameAs": [
+      "https://github.com/DavidTimoteus",
+      "https://www.linkedin.com/in/davidtimoteus"
+    ],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Politeknik Negeri Malang" },
+    "knowsAbout": ["Laravel", "Next.js", "TypeScript", "Flutter", "MySQL", "REST API"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
   <!-- Top Scroll Progress Line -->
   <div class="scroll-line" id="scroll-line" aria-hidden="true"></div>
 
   <!-- Tactile Studio Film Grain Overlay (Grainient Texture) -->
   <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- Custom Magnetic Cursor (Desktop Only) -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <!-- Ambient Crimson Background Lighting -->
   <div class="ambient-light" aria-hidden="true">
@@ -52,7 +68,7 @@
        ======================================================================== -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand" aria-label="Beranda David Timoteus">
+      <a href="#main-content" class="brand" aria-label="Beranda David Timoteus">
         <span class="brand-mark">DT</span>
         <span class="brand-title">DAVID TIMOTEUS</span>
         <span class="brand-sep">/</span>
@@ -61,8 +77,8 @@
 
       <nav aria-label="Navigasi Utama">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#pengalaman" class="nav-link">01. Pengalaman</a></li>
-          <li><a href="#proyek" class="nav-link">02. Proyek</a></li>
+          <li><a href="#proyek" class="nav-link">01. Proyek</a></li>
+          <li><a href="#pengalaman" class="nav-link">02. Pengalaman</a></li>
           <li><a href="#sertifikasi" class="nav-link">03. Sertifikasi</a></li>
           <li><a href="#keahlian" class="nav-link">04. Kompetensi</a></li>
           <li><a href="#kontak" class="nav-link">05. Kontak</a></li>
@@ -75,10 +91,17 @@
           <kbd class="kbd-key">⌘K</kbd>
         </button>
 
-        <button type="button" class="action-btn" id="theme-switch-btn" title="Ganti Karakter Warna Crimson">
-          <span aria-hidden="true" style="color: var(--red-bright);">●</span>
-          <span class="theme-text" id="theme-label">Obsidian Crimson</span>
-        </button>
+        <div class="theme-picker">
+          <button type="button" class="action-btn" id="theme-switch-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+            <span aria-hidden="true" class="theme-dot">●</span>
+            <span class="theme-text" id="theme-label">Obsidian Crimson</span>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" aria-label="Pilih tema warna" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme-id="obsidian-crimson">Obsidian Crimson</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-id="velvet-crimson">Velvet Crimson</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-id="swiss-red">Swiss Paper &amp; Red</button>
+          </div>
+        </div>
 
         <button type="button" class="action-btn action-btn--primary" data-open-ats>
           <span>CV ATS</span>
@@ -99,7 +122,7 @@
   <!-- ========================================================================
        ARCHITECTURAL HAIRLINE FRAME
        ======================================================================== -->
-  <main class="arch-frame" id="top">
+  <main class="arch-frame" id="main-content">
 
     <!-- ======================================================================
          HERO — SWISS EDITORIAL ASYMMETRIC SPLIT
@@ -114,7 +137,7 @@
                 <span class="live-dot"></span>
                 Open to Full-Time Roles &amp; Projects
               </span>
-              <span class="eyebrow-loc">SUMENEP &amp; MALANG, ID · <strong id="wib-clock-hero" style="color: var(--ink);">WIB</strong></span>
+              <span class="eyebrow-loc">SUMENEP &amp; MALANG, ID · <strong class="text-ink">WIB</strong></span>
             </div>
 
             <h1 class="hero-display" data-reveal>
@@ -124,20 +147,17 @@
             </h1>
 
             <p class="hero-narrative" data-reveal>
-              Lulusan <strong>D-IV Sistem Informasi Bisnis Politeknik Negeri Malang (IPK 3.82 / 4.00)</strong> dengan pengalaman langsung membangun sistem web produksi dan aplikasi mobile lintas platform. Terbiasa menangani pengembangan <em>end-to-end</em>: mulai dari merancang antarmuka <strong>Next.js, Redux, &amp; Tailwind CSS</strong>, mengintegrasikan <strong>REST API Laravel &amp; MySQL</strong> yang aman, hingga membangun aplikasi mobile menggunakan <strong>Flutter (Dart) &amp; Odoo ERP</strong>.
+              Full-stack engineer yang membangun sistem operasional berbasis <strong>Laravel, Next.js, dan Flutter</strong> — dari perancangan database hingga antarmuka produksi. Lulusan D-IV Sistem Informasi Bisnis Polinema (IPK 3.82/4.00) dan BNSP Junior Web Developer dengan pengalaman end-to-end pada web dan mobile.
             </p>
 
             <div class="hero-cta-group" data-reveal>
-              <button type="button" class="btn-editorial btn-editorial--red" data-open-ats>
-                <span>Buka &amp; Unduh CV ATS</span>
+              <a href="#proyek" class="btn-editorial btn-editorial--red">
+                <span>Lihat 3 Studi Kasus Pilihan</span>
                 <span aria-hidden="true">→</span>
-              </button>
-              <a href="#proyek" class="btn-editorial btn-editorial--outline">
-                <span>Indeks Studi Kasus (06)</span>
               </a>
-              <a href="https://www.linkedin.com/in/davidtimoteus" target="_blank" rel="noopener" class="btn-editorial btn-editorial--outline">
-                <span>Profil LinkedIn</span>
-                <span aria-hidden="true">↗</span>
+              <a href="assets/docs/David_Timoteus_CV_ATS.pdf" download="David_Timoteus_CV_ATS.pdf" class="btn-editorial btn-editorial--outline">
+                <span>Unduh CV ATS (PDF)</span>
+                <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -155,10 +175,6 @@
             <div class="ledger-stat">
               <div class="ledger-val">TOP <span data-count-target="2">2</span> <small>2024</small></div>
               <div class="ledger-lbl">Capstone VSGA Kominfo</div>
-            </div>
-            <div class="ledger-stat">
-              <div class="ledger-val"><span data-count-target="600">600</span> <small>ETS</small></div>
-              <div class="ledger-lbl">Skor Resmi TOEIC</div>
             </div>
           </div>
         </div>
@@ -234,11 +250,330 @@
     </div>
 
     <!-- ======================================================================
-         01. EXPERIENCE & EDUCATION LEDGER (ARCHITECTURAL 3-COLUMN TABLE)
+         01. SELECTED PROJECT CASE STUDIES (ZERO GENERIC CARDS)
+         ====================================================================== -->
+    <section class="ed-section" id="proyek">
+      <div class="ed-section-head" data-reveal>
+        <div class="ed-index">01 / STUDI KASUS</div>
+        <div>
+          <h2 class="ed-title">Indeks Arsitektur Proyek &amp; <em class="serif-italic">Repositori</em></h2>
+          <p class="ed-sub">
+            Filter berdasarkan spesialisasi atau klik baris proyek di bawah untuk membuka detail permasalahan bisnis, arsitektur teknis yang dibangun, dan metrik pengujiannya.
+          </p>
+        </div>
+        <a href="https://github.com/DavidTimoteus?tab=repositories" target="_blank" rel="noopener" class="action-btn">
+          <span>GitHub @DavidTimoteus</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Interactive Sliding Filter Puck (60fps.design / Transitions.dev) -->
+      <div class="project-filter-bar" data-reveal>
+        <div class="filter-pills" id="project-filter-pills" role="tablist" aria-label="Filter Kategori Proyek">
+          <div class="filter-glider" id="filter-glider" aria-hidden="true"></div>
+          <button type="button" class="filter-pill-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua Studi Kasus (06)</button>
+          <button type="button" class="filter-pill-btn" data-filter="web" role="tab" aria-selected="false">Full-Stack Web (04)</button>
+          <button type="button" class="filter-pill-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; ERP (01)</button>
+          <button type="button" class="filter-pill-btn" data-filter="ai" role="tab" aria-selected="false">Offline-First &amp; AI (02)</button>
+        </div>
+        <span class="tag-mono" id="filter-result-count">Menampilkan 6 Proyek</span>
+      </div>
+
+      <!-- Project 01: Motaris (Open by Default) -->
+      <article class="project-accordion-item is-open" data-cats="web" data-reveal>
+        <button type="button" class="project-trigger" aria-expanded="true">
+          <span class="proj-num">01</span>
+          <span class="proj-heading">
+            Motaris — Sistem Informasi Operasional Bengkel &amp; POS Multi-Tier
+            <span class="proj-kpi-badge">UAT 96,6% · 57 PHPUnit</span>
+          </span>
+          <span class="proj-context">Laravel 13 · MySQL 8 · Tailwind v4</span>
+          <span class="proj-year">2025 – 2026</span>
+          <span class="proj-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="project-drawer">
+          <div class="project-drawer-inner">
+            <div class="project-drawer-content">
+              <div>
+                <p class="proj-desc">
+                  Sistem informasi web terintegrasi yang dirancang untuk mendigitalisasi operasional <strong>Bengkel Penarukan Motor</strong>. Menggantikan pencatatan nota manual yang rawan selisih stok menjadi sistem kasir (POS), inventori suku cadang, servis mekanik, dan pembukuan piutang yang presisi.
+                </p>
+                <ul class="ledger-points">
+                  <li>
+                    <strong>Multi-Tier Pricing Engine:</strong> Mendukung 3 tingkatan harga otomatis (<em>Ritel, Sales, dan Grosir</em>) beserta pencatatan buku besar piutang pelanggan jatuh tempo.
+                  </li>
+                  <li>
+                    <strong>Rule-Based Spare-Part Compatibility:</strong> Pencocokan spesifikasi suku cadang berdasarkan kecocokan tipe kendaraan untuk meminimalkan kesalahan pengambilan barang.
+                  </li>
+                  <li>
+                    <strong>Verifikasi Kualitas:</strong> Diuji dengan <strong>57 skenario otomatis PHPUnit (100% Pass)</strong>, meraih skor <strong>User Acceptance Testing (UAT) 96,6%</strong>, dan memangkas waktu transaksi kasir menjadi <strong>&lt; 30 detik</strong>.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="proj-spec-table">
+                  <div class="proj-spec-row"><span>PERAN</span><strong>Full-Stack Developer &amp; System Analyst</strong></div>
+                  <div class="proj-spec-row"><span>STACK INTI</span><strong>PHP 8.3, Laravel 13, MySQL 8.0, Tailwind v4</strong></div>
+                  <div class="proj-spec-row"><span>PENGUJIAN</span><strong>57 PHPUnit Tests (100% Pass) · UAT 96,6%</strong></div>
+                  <div class="proj-spec-row"><span>DAMPAK BISNIS</span><strong>Checkout &lt; 30 Detik · Zero Stock Discrepancy</strong></div>
+                </div>
+                <div class="tag-row">
+                  <a href="https://github.com/DavidTimoteus/Motaris" target="_blank" rel="noopener" class="action-btn action-btn--primary">
+                    <span>Repositori Motaris</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 02: LMS PKPA — PT Inline Indonesia Group -->
+      <article class="project-accordion-item" data-cats="web" data-reveal>
+        <button type="button" class="project-trigger" aria-expanded="false">
+          <span class="proj-num">02</span>
+          <span class="proj-heading">
+            Learning Management System (LMS) PKPA — PT Inline Indonesia Group
+            <span class="proj-kpi-badge">Next.js SSR · CDN</span>
+          </span>
+          <span class="proj-context">Next.js · Redux · Laravel REST API</span>
+          <span class="proj-year">Okt – Des 2024</span>
+          <span class="proj-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="project-drawer">
+          <div class="project-drawer-inner">
+            <div class="project-drawer-content">
+              <div>
+                <p class="proj-desc">
+                  Platform pembelajaran daring Pendidikan Khusus Profesi Advokat (PKPA) pada <strong>PT Inline Indonesia Group</strong>. Fokus pada performa pemuatan halaman materi video/dokumen dan sinkronisasi progres belajar peserta secara <em>real-time</em>.
+                </p>
+                <ul class="ledger-points">
+                  <li>
+                    Membangun arsitektur <em>front-end</em> modular dengan <strong>Next.js</strong> dan manajemen <em>global state</em> <strong>Redux</strong> untuk menjaga konsistensi sesi pengguna di seluruh modul kelas.
+                  </li>
+                  <li>
+                    Menghubungkan <em>client</em> dengan layanan <em>back-end</em> <strong>Laravel REST API</strong> serta mengonfigurasi aturan keamanan <strong>CORS</strong> lintas domain.
+                  </li>
+                  <li>
+                    Mengimplementasikan distribusi aset statis via <strong>CDN</strong> dan kompresi penyimpanan sementara untuk menurunkan beban <em>bandwidth</em> dan mempercepat <em>Time-to-Interactive</em>.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="proj-spec-table">
+                  <div class="proj-spec-row"><span>PERUSAHAAN</span><strong>PT Inline Indonesia Group (Jakarta Selatan)</strong></div>
+                  <div class="proj-spec-row"><span>PERAN</span><strong>Full-Stack Web Developer Intern</strong></div>
+                  <div class="proj-spec-row"><span>TEKNOLOGI</span><strong>Next.js, Redux, Laravel, REST API, CDN</strong></div>
+                  <div class="proj-spec-row"><span>FOKUS TEKNIS</span><strong>SSR, State Management, CORS Security</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03: PWA-MyDuit & Duit Tracker -->
+      <article class="project-accordion-item" data-cats="web ai" data-reveal>
+        <button type="button" class="project-trigger" aria-expanded="false">
+          <span class="proj-num">03</span>
+          <span class="proj-heading">
+            PWA-MyDuit &amp; Duit Tracker — Manajemen Keuangan &amp; AI Receipt OCR
+            <span class="proj-kpi-badge">Skor 90/100 · Gemini AI</span>
+          </span>
+          <span class="proj-context">Laravel · PWA Offline-First · Gemini AI</span>
+          <span class="proj-year">2024 – 2025</span>
+          <span class="proj-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="project-drawer">
+          <div class="project-drawer-inner">
+            <div class="project-drawer-content">
+              <div>
+                <p class="proj-desc">
+                  Ekosistem aplikasi pencatatan keuangan pribadi yang menggabungkan fondasi <strong>Duit Tracker</strong> (Capstone MSIB Batch 6 Gamelab.ID dengan nilai 90/100) dan iterasi modern <strong>PWA-MyDuit</strong> berbasis <em>Offline-First Progressive Web App</em>.
+                </p>
+                <ul class="ledger-points">
+                  <li>
+                    <strong>Duit Tracker (Laravel 10 &amp; MySQL):</strong> Mengembangkan dasbor analitik arus kas untuk pengguna dan admin, manajemen anggaran bulanan, serta filter riwayat pemasukan/pengeluaran.
+                  </li>
+                  <li>
+                    <strong>PWA-MyDuit (Offline-First &amp; AI OCR):</strong> Mendukung pencatatan transaksi tanpa koneksi internet serta integrasi <strong>Google Gemini AI Vision</strong> untuk mengekstrak nominal otomatis dari foto struk belanja.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="proj-spec-table">
+                  <div class="proj-spec-row"><span>PERAN</span><strong>Full-Stack Web Developer</strong></div>
+                  <div class="proj-spec-row"><span>STACK</span><strong>Laravel 10, MySQL, JavaScript PWA, Gemini API</strong></div>
+                  <div class="proj-spec-row"><span>PENILAIAN MSIB</span><strong>Skor Proyek Akhir 90 / 100 (Sangat Baik)</strong></div>
+                </div>
+                <div class="tag-row">
+                  <a href="https://github.com/DavidTimoteus/PWA-MyDuit" target="_blank" rel="noopener" class="action-btn action-btn--primary">
+                    <span>Repositori PWA-MyDuit</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 04: Route Wise -->
+      <article class="project-accordion-item" data-cats="mobile" data-reveal>
+        <button type="button" class="project-trigger" aria-expanded="false">
+          <span class="proj-num">04</span>
+          <span class="proj-heading">
+            Route Wise — Aplikasi Mobile Rekomendasi Rute Terintegrasi Odoo ERP
+            <span class="proj-kpi-badge">Flutter · Odoo ERP</span>
+          </span>
+          <span class="proj-context">Flutter · Dart · Odoo ERP · Figma</span>
+          <span class="proj-year">Agu – Des 2024</span>
+          <span class="proj-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="project-drawer">
+          <div class="project-drawer-inner">
+            <div class="project-drawer-content">
+              <div>
+                <p class="proj-desc">
+                  Aplikasi mobile lintas platform untuk membantu pengguna menemukan rekomendasi rute perjalanan yang optimal dengan sinkronisasi data terpusat pada sistem <strong>Odoo ERP</strong>.
+                </p>
+                <ul class="ledger-points">
+                  <li>
+                    Membangun aplikasi mobile dari nol menggunakan <strong>Dart &amp; Flutter</strong> berdasarkan prototipe UI/UX interaktif yang dirancang di <strong>Figma</strong>.
+                  </li>
+                  <li>
+                    Mengintegrasikan aplikasi mobile dengan modul <em>back-end</em> <strong>Odoo ERP</strong> untuk pengelolaan data pengguna, titik lokasi, dan log perjalanan secara <em>real-time</em>.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="proj-spec-table">
+                  <div class="proj-spec-row"><span>PERAN</span><strong>Mobile Developer &amp; UI/UX Designer</strong></div>
+                  <div class="proj-spec-row"><span>STACK</span><strong>Flutter, Dart, Odoo ERP, RESTful JSON-RPC, Figma</strong></div>
+                  <div class="proj-spec-row"><span>PLATFORM</span><strong>Android &amp; iOS Cross-Platform</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 05: Jhâr-Ajhârân -->
+      <article class="project-accordion-item" data-cats="ai" data-reveal>
+        <button type="button" class="project-trigger" aria-expanded="false">
+          <span class="proj-num">05</span>
+          <span class="proj-heading">
+            Jhâr-Ajhârân — Simulator Ujian CAT CPNS &amp; BUMN Offline-First
+            <span class="proj-kpi-badge">Offline PWA Engine</span>
+          </span>
+          <span class="proj-context">PWA · JavaScript · Python Automation</span>
+          <span class="proj-year">2025</span>
+          <span class="proj-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="project-drawer">
+          <div class="project-drawer-inner">
+            <div class="project-drawer-content">
+              <div>
+                <p class="proj-desc">
+                  Platform latihan ujian <em>Computer Assisted Test (CAT)</em> untuk seleksi CPNS (TWK, TIU, TKP) dan BUMN yang dapat berjalan sepenuhnya secara <em>offline</em> di perangkat mobile maupun desktop.
+                </p>
+                <ul class="ledger-points">
+                  <li>
+                    Dilengkapi sistem <strong>Tiered Tactical Hints</strong> (petunjuk bertahap) dan pembahasan analitis langsung setelah simulasi selesai.
+                  </li>
+                  <li>
+                    Menggunakan <em>pipeline</em> pemrosesan bank soal berbasis <strong>Python</strong> dan penyimpanan lokal <em>Service Worker / IndexedDB</em> agar bebas latensi server.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="proj-spec-table">
+                  <div class="proj-spec-row"><span>PERAN</span><strong>Creator &amp; Full-Stack Developer</strong></div>
+                  <div class="proj-spec-row"><span>STACK</span><strong>JavaScript ES6+, PWA Service Worker, Python</strong></div>
+                  <div class="proj-spec-row"><span>ARSITEKTUR</span><strong>100% Client-Side Offline-First Engine</strong></div>
+                </div>
+                <div class="tag-row">
+                  <a href="https://github.com/DavidTimoteus/Jhar-Ajharan" target="_blank" rel="noopener" class="action-btn action-btn--primary">
+                    <span>Repositori Jhâr-Ajhârân</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 06: Zora Stamp & E-Poli -->
+      <article class="project-accordion-item" data-cats="web" data-reveal>
+        <button type="button" class="project-trigger" aria-expanded="false">
+          <span class="proj-num">06</span>
+          <span class="proj-heading">
+            E-Poli (Sistem Informasi Poliklinik) &amp; Zora Stamp Digital Printing
+            <span class="proj-kpi-badge">Team Lead · Waterfall</span>
+          </span>
+          <span class="proj-context">Laravel · MySQL · SASS · Waterfall SDLC</span>
+          <span class="proj-year">2023 – 2024</span>
+          <span class="proj-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="project-drawer">
+          <div class="project-drawer-inner">
+            <div class="project-drawer-content">
+              <div>
+                <p class="proj-desc">
+                  Dua proyek kolaboratif yang menonjolkan kepemimpinan tim (<em>Team Lead</em>) serta penerapan metodologi rekayasa perangkat lunak terstruktur.
+                </p>
+                <ul class="ledger-points">
+                  <li>
+                    <strong>E-Poli (Sep–Des 2023):</strong> Membangun aplikasi web poliklinik menggunakan metode <strong>Waterfall SDLC</strong>; merancang skema basis data relasional untuk pendaftaran pasien, jadwal periksa dokter, rekam medis, dan validasi transaksi obat di sisi <em>back-end</em>.
+                  </li>
+                  <li>
+                    <strong>Zora Stamp (Mar–Apr 2024):</strong> Bertindak sebagai <em>Team Lead</em> dan <em>Front-End Developer</em>; menerjemahkan desain Figma menjadi antarmuka web responsif menggunakan <strong>HTML5, CSS3, dan SASS</strong>.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="proj-spec-table">
+                  <div class="proj-spec-row"><span>PERAN</span><strong>Team Lead, Back-End &amp; Front-End Developer</strong></div>
+                  <div class="proj-spec-row"><span>STACK</span><strong>PHP, Laravel, MySQL, HTML5, CSS3, SASS</strong></div>
+                  <div class="proj-spec-row"><span>METODOLOGI</span><strong>Waterfall SDLC &amp; Collaborative Git Workflow</strong></div>
+                </div>
+                <div class="tag-row">
+                  <a href="https://github.com/DavidTimoteus/Zora_Stamp" target="_blank" rel="noopener" class="action-btn">
+                    <span>Repositori Zora Stamp</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Live GitHub Repositories Ledger Strip -->
+      <div class="github-strip" data-reveal>
+        <div class="github-strip-head">
+          <div>
+            <div class="ed-index">LIVE GITHUB TELEMETRY</div>
+            <div class="repo-heading">
+              Repositori Publik Terkini (@DavidTimoteus)
+            </div>
+          </div>
+          <span class="tag-mono" id="gh-sync-status">Sinkronisasi GitHub API...</span>
+        </div>
+        <div class="repo-ledger-grid" id="github-repos-container">
+          <!-- Populated dynamically via app.js with instant fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02. EXPERIENCE & EDUCATION LEDGER (ARCHITECTURAL 3-COLUMN TABLE)
          ====================================================================== -->
     <section class="ed-section" id="pengalaman">
       <div class="ed-section-head" data-reveal>
-        <div class="ed-index">01 / REKAM JEJAK</div>
+        <div class="ed-index">02 / REKAM JEJAK</div>
         <div>
           <h2 class="ed-title">Pengalaman Industri &amp; <em class="serif-italic">Pendidikan Akademik</em></h2>
           <p class="ed-sub">
@@ -373,325 +708,6 @@
     </section>
 
     <!-- ======================================================================
-         02. INTERACTIVE PROJECT ACCORDION INDEX (ZERO GENERIC CARDS)
-         ====================================================================== -->
-    <section class="ed-section" id="proyek">
-      <div class="ed-section-head" data-reveal>
-        <div class="ed-index">02 / STUDI KASUS</div>
-        <div>
-          <h2 class="ed-title">Indeks Arsitektur Proyek &amp; <em class="serif-italic">Repositori</em></h2>
-          <p class="ed-sub">
-            Filter berdasarkan spesialisasi atau klik baris proyek di bawah untuk membuka detail permasalahan bisnis, arsitektur teknis yang dibangun, dan metrik pengujiannya.
-          </p>
-        </div>
-        <a href="https://github.com/DavidTimoteus?tab=repositories" target="_blank" rel="noopener" class="action-btn">
-          <span>GitHub @DavidTimoteus</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-      <!-- Interactive Sliding Filter Puck (60fps.design / Transitions.dev) -->
-      <div class="project-filter-bar" data-reveal>
-        <div class="filter-pills" id="project-filter-pills" role="tablist" aria-label="Filter Kategori Proyek">
-          <div class="filter-glider" id="filter-glider" aria-hidden="true"></div>
-          <button type="button" class="filter-pill-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua Studi Kasus (06)</button>
-          <button type="button" class="filter-pill-btn" data-filter="web" role="tab" aria-selected="false">Full-Stack Web (04)</button>
-          <button type="button" class="filter-pill-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; ERP (01)</button>
-          <button type="button" class="filter-pill-btn" data-filter="ai" role="tab" aria-selected="false">Offline-First &amp; AI (02)</button>
-        </div>
-        <span class="tag-mono" id="filter-result-count">Menampilkan 6 Proyek</span>
-      </div>
-
-      <!-- Project 01: Motaris (Open by Default) -->
-      <article class="project-accordion-item is-open" data-cats="web" data-reveal>
-        <button type="button" class="project-trigger" aria-expanded="true">
-          <span class="proj-num">01</span>
-          <span class="proj-heading">
-            Motaris — Sistem Informasi Operasional Bengkel &amp; POS Multi-Tier
-            <span class="proj-kpi-badge">UAT 96,6% · 57 PHPUnit</span>
-          </span>
-          <span class="proj-context">Laravel 13 · MySQL 8 · Tailwind v4</span>
-          <span class="proj-year">2025 – 2026</span>
-          <span class="proj-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="project-drawer">
-          <div class="project-drawer-inner">
-            <div class="project-drawer-content">
-              <div>
-                <p class="proj-desc">
-                  Sistem informasi web terintegrasi yang dirancang untuk mendigitalisasi operasional <strong>Bengkel Penarukan Motor</strong>. Menggantikan pencatatan nota manual yang rawan selisih stok menjadi sistem kasir (POS), inventori suku cadang, servis mekanik, dan pembukuan piutang yang presisi.
-                </p>
-                <ul class="ledger-points">
-                  <li>
-                    <strong>Multi-Tier Pricing Engine:</strong> Mendukung 3 tingkatan harga otomatis (<em>Ritel, Sales, dan Grosir</em>) beserta pencatatan buku besar piutang pelanggan jatuh tempo.
-                  </li>
-                  <li>
-                    <strong>Rule-Based Spare-Part Compatibility:</strong> Pencocokan spesifikasi suku cadang berdasarkan kecocokan tipe kendaraan untuk meminimalkan kesalahan pengambilan barang.
-                  </li>
-                  <li>
-                    <strong>Verifikasi Kualitas:</strong> Diuji dengan <strong>57 skenario otomatis PHPUnit (100% Pass)</strong>, meraih skor <strong>User Acceptance Testing (UAT) 96,6%</strong>, dan memangkas waktu transaksi kasir menjadi <strong>&lt; 30 detik</strong>.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div class="proj-spec-table">
-                  <div class="proj-spec-row"><span>PERAN</span><strong>Full-Stack Developer &amp; System Analyst</strong></div>
-                  <div class="proj-spec-row"><span>STACK INTI</span><strong>PHP 8.3, Laravel 13, MySQL 8.0, Tailwind v4</strong></div>
-                  <div class="proj-spec-row"><span>PENGUJIAN</span><strong>57 PHPUnit Tests (100% Pass) · UAT 96,6%</strong></div>
-                  <div class="proj-spec-row"><span>DAMPAK BISNIS</span><strong>Checkout &lt; 30 Detik · Zero Stock Discrepancy</strong></div>
-                </div>
-                <div style="margin-top: 1.15rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                  <a href="https://github.com/DavidTimoteus/Motaris" target="_blank" rel="noopener" class="action-btn action-btn--primary">
-                    <span>Repositori Motaris</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 02: LMS PKPA — PT Inline Indonesia Group -->
-      <article class="project-accordion-item" data-cats="web" data-reveal>
-        <button type="button" class="project-trigger" aria-expanded="false">
-          <span class="proj-num">02</span>
-          <span class="proj-heading">
-            Learning Management System (LMS) PKPA — PT Inline Indonesia Group
-            <span class="proj-kpi-badge">Next.js SSR · CDN</span>
-          </span>
-          <span class="proj-context">Next.js · Redux · Laravel REST API</span>
-          <span class="proj-year">Okt – Des 2024</span>
-          <span class="proj-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="project-drawer">
-          <div class="project-drawer-inner">
-            <div class="project-drawer-content">
-              <div>
-                <p class="proj-desc">
-                  Platform pembelajaran daring Pendidikan Khusus Profesi Advokat (PKPA) pada <strong>PT Inline Indonesia Group</strong>. Fokus pada performa pemuatan halaman materi video/dokumen dan sinkronisasi progres belajar peserta secara <em>real-time</em>.
-                </p>
-                <ul class="ledger-points">
-                  <li>
-                    Membangun arsitektur <em>front-end</em> modular dengan <strong>Next.js</strong> dan manajemen <em>global state</em> <strong>Redux</strong> untuk menjaga konsistensi sesi pengguna di seluruh modul kelas.
-                  </li>
-                  <li>
-                    Menghubungkan <em>client</em> dengan layanan <em>back-end</em> <strong>Laravel REST API</strong> serta mengonfigurasi aturan keamanan <strong>CORS</strong> lintas domain.
-                  </li>
-                  <li>
-                    Mengimplementasikan distribusi aset statis via <strong>CDN</strong> dan kompresi penyimpanan sementara untuk menurunkan beban <em>bandwidth</em> dan mempercepat <em>Time-to-Interactive</em>.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div class="proj-spec-table">
-                  <div class="proj-spec-row"><span>PERUSAHAAN</span><strong>PT Inline Indonesia Group (Jakarta Selatan)</strong></div>
-                  <div class="proj-spec-row"><span>PERAN</span><strong>Full-Stack Web Developer Intern</strong></div>
-                  <div class="proj-spec-row"><span>TEKNOLOGI</span><strong>Next.js, Redux, Laravel, REST API, CDN</strong></div>
-                  <div class="proj-spec-row"><span>FOKUS TEKNIS</span><strong>SSR, State Management, CORS Security</strong></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 03: PWA-MyDuit & Duit Tracker -->
-      <article class="project-accordion-item" data-cats="web ai" data-reveal>
-        <button type="button" class="project-trigger" aria-expanded="false">
-          <span class="proj-num">03</span>
-          <span class="proj-heading">
-            PWA-MyDuit &amp; Duit Tracker — Manajemen Keuangan &amp; AI Receipt OCR
-            <span class="proj-kpi-badge">Skor 90/100 · Gemini AI</span>
-          </span>
-          <span class="proj-context">Laravel · PWA Offline-First · Gemini AI</span>
-          <span class="proj-year">2024 – 2025</span>
-          <span class="proj-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="project-drawer">
-          <div class="project-drawer-inner">
-            <div class="project-drawer-content">
-              <div>
-                <p class="proj-desc">
-                  Ekosistem aplikasi pencatatan keuangan pribadi yang menggabungkan fondasi <strong>Duit Tracker</strong> (Capstone MSIB Batch 6 Gamelab.ID dengan nilai 90/100) dan iterasi modern <strong>PWA-MyDuit</strong> berbasis <em>Offline-First Progressive Web App</em>.
-                </p>
-                <ul class="ledger-points">
-                  <li>
-                    <strong>Duit Tracker (Laravel 10 &amp; MySQL):</strong> Mengembangkan dasbor analitik arus kas untuk pengguna dan admin, manajemen anggaran bulanan, serta filter riwayat pemasukan/pengeluaran.
-                  </li>
-                  <li>
-                    <strong>PWA-MyDuit (Offline-First &amp; AI OCR):</strong> Mendukung pencatatan transaksi tanpa koneksi internet serta integrasi <strong>Google Gemini AI Vision</strong> untuk mengekstrak nominal otomatis dari foto struk belanja.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div class="proj-spec-table">
-                  <div class="proj-spec-row"><span>PERAN</span><strong>Full-Stack Web Developer</strong></div>
-                  <div class="proj-spec-row"><span>STACK</span><strong>Laravel 10, MySQL, JavaScript PWA, Gemini API</strong></div>
-                  <div class="proj-spec-row"><span>PENILAIAN MSIB</span><strong>Skor Proyek Akhir 90 / 100 (Sangat Baik)</strong></div>
-                </div>
-                <div style="margin-top: 1.15rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                  <a href="https://github.com/DavidTimoteus/PWA-MyDuit" target="_blank" rel="noopener" class="action-btn action-btn--primary">
-                    <span>Repositori PWA-MyDuit</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 04: Route Wise -->
-      <article class="project-accordion-item" data-cats="mobile" data-reveal>
-        <button type="button" class="project-trigger" aria-expanded="false">
-          <span class="proj-num">04</span>
-          <span class="proj-heading">
-            Route Wise — Aplikasi Mobile Rekomendasi Rute Terintegrasi Odoo ERP
-            <span class="proj-kpi-badge">Flutter · Odoo ERP</span>
-          </span>
-          <span class="proj-context">Flutter · Dart · Odoo ERP · Figma</span>
-          <span class="proj-year">Agu – Des 2024</span>
-          <span class="proj-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="project-drawer">
-          <div class="project-drawer-inner">
-            <div class="project-drawer-content">
-              <div>
-                <p class="proj-desc">
-                  Aplikasi mobile lintas platform untuk membantu pengguna menemukan rekomendasi rute perjalanan yang optimal dengan sinkronisasi data terpusat pada sistem <strong>Odoo ERP</strong>.
-                </p>
-                <ul class="ledger-points">
-                  <li>
-                    Membangun aplikasi mobile dari nol menggunakan <strong>Dart &amp; Flutter</strong> berdasarkan prototipe UI/UX interaktif yang dirancang di <strong>Figma</strong>.
-                  </li>
-                  <li>
-                    Mengintegrasikan aplikasi mobile dengan modul <em>back-end</em> <strong>Odoo ERP</strong> untuk pengelolaan data pengguna, titik lokasi, dan log perjalanan secara <em>real-time</em>.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div class="proj-spec-table">
-                  <div class="proj-spec-row"><span>PERAN</span><strong>Mobile Developer &amp; UI/UX Designer</strong></div>
-                  <div class="proj-spec-row"><span>STACK</span><strong>Flutter, Dart, Odoo ERP, RESTful JSON-RPC, Figma</strong></div>
-                  <div class="proj-spec-row"><span>PLATFORM</span><strong>Android &amp; iOS Cross-Platform</strong></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 05: Jhâr-Ajhârân -->
-      <article class="project-accordion-item" data-cats="ai" data-reveal>
-        <button type="button" class="project-trigger" aria-expanded="false">
-          <span class="proj-num">05</span>
-          <span class="proj-heading">
-            Jhâr-Ajhârân — Simulator Ujian CAT CPNS &amp; BUMN Offline-First
-            <span class="proj-kpi-badge">Offline PWA Engine</span>
-          </span>
-          <span class="proj-context">PWA · JavaScript · Python Automation</span>
-          <span class="proj-year">2025</span>
-          <span class="proj-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="project-drawer">
-          <div class="project-drawer-inner">
-            <div class="project-drawer-content">
-              <div>
-                <p class="proj-desc">
-                  Platform latihan ujian <em>Computer Assisted Test (CAT)</em> untuk seleksi CPNS (TWK, TIU, TKP) dan BUMN yang dapat berjalan sepenuhnya secara <em>offline</em> di perangkat mobile maupun desktop.
-                </p>
-                <ul class="ledger-points">
-                  <li>
-                    Dilengkapi sistem <strong>Tiered Tactical Hints</strong> (petunjuk bertahap) dan pembahasan analitis langsung setelah simulasi selesai.
-                  </li>
-                  <li>
-                    Menggunakan <em>pipeline</em> pemrosesan bank soal berbasis <strong>Python</strong> dan penyimpanan lokal <em>Service Worker / IndexedDB</em> agar bebas latensi server.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div class="proj-spec-table">
-                  <div class="proj-spec-row"><span>PERAN</span><strong>Creator &amp; Full-Stack Developer</strong></div>
-                  <div class="proj-spec-row"><span>STACK</span><strong>JavaScript ES6+, PWA Service Worker, Python</strong></div>
-                  <div class="proj-spec-row"><span>ARSITEKTUR</span><strong>100% Client-Side Offline-First Engine</strong></div>
-                </div>
-                <div style="margin-top: 1.15rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                  <a href="https://github.com/DavidTimoteus/Jhar-Ajharan" target="_blank" rel="noopener" class="action-btn action-btn--primary">
-                    <span>Repositori Jhâr-Ajhârân</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 06: Zora Stamp & E-Poli -->
-      <article class="project-accordion-item" data-cats="web" data-reveal>
-        <button type="button" class="project-trigger" aria-expanded="false">
-          <span class="proj-num">06</span>
-          <span class="proj-heading">
-            E-Poli (Sistem Informasi Poliklinik) &amp; Zora Stamp Digital Printing
-            <span class="proj-kpi-badge">Team Lead · Waterfall</span>
-          </span>
-          <span class="proj-context">Laravel · MySQL · SASS · Waterfall SDLC</span>
-          <span class="proj-year">2023 – 2024</span>
-          <span class="proj-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="project-drawer">
-          <div class="project-drawer-inner">
-            <div class="project-drawer-content">
-              <div>
-                <p class="proj-desc">
-                  Dua proyek kolaboratif yang menonjolkan kepemimpinan tim (<em>Team Lead</em>) serta penerapan metodologi rekayasa perangkat lunak terstruktur.
-                </p>
-                <ul class="ledger-points">
-                  <li>
-                    <strong>E-Poli (Sep–Des 2023):</strong> Membangun aplikasi web poliklinik menggunakan metode <strong>Waterfall SDLC</strong>; merancang skema basis data relasional untuk pendaftaran pasien, jadwal periksa dokter, rekam medis, dan validasi transaksi obat di sisi <em>back-end</em>.
-                  </li>
-                  <li>
-                    <strong>Zora Stamp (Mar–Apr 2024):</strong> Bertindak sebagai <em>Team Lead</em> dan <em>Front-End Developer</em>; menerjemahkan desain Figma menjadi antarmuka web responsif menggunakan <strong>HTML5, CSS3, dan SASS</strong>.
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div class="proj-spec-table">
-                  <div class="proj-spec-row"><span>PERAN</span><strong>Team Lead, Back-End &amp; Front-End Developer</strong></div>
-                  <div class="proj-spec-row"><span>STACK</span><strong>PHP, Laravel, MySQL, HTML5, CSS3, SASS</strong></div>
-                  <div class="proj-spec-row"><span>METODOLOGI</span><strong>Waterfall SDLC &amp; Collaborative Git Workflow</strong></div>
-                </div>
-                <div style="margin-top: 1.15rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                  <a href="https://github.com/DavidTimoteus/Zora_Stamp" target="_blank" rel="noopener" class="action-btn">
-                    <span>Repositori Zora Stamp</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Live GitHub Repositories Ledger Strip -->
-      <div class="github-strip" data-reveal>
-        <div class="github-strip-head">
-          <div>
-            <div class="ed-index">LIVE GITHUB TELEMETRY</div>
-            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-top: 0.2rem;">
-              Repositori Publik Terkini (@DavidTimoteus)
-            </div>
-          </div>
-          <span class="tag-mono" id="gh-sync-status">Sinkronisasi GitHub API...</span>
-        </div>
-        <div class="repo-ledger-grid" id="github-repos-container">
-          <!-- Populated dynamically via app.js with instant fallback -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
          03. INTERACTIVE SPLIT-STAGE CERTIFICATE INSPECTOR (NO 6 BOXY CARDS!)
          ====================================================================== -->
     <section class="ed-section" id="sertifikasi">
@@ -786,8 +802,8 @@
             />
           </div>
 
-          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-            <p class="cert-stage-desc" id="cert-stage-desc" style="flex: 1; min-width: 240px;">
+          <div class="cert-toolbar">
+            <p class="cert-stage-desc flex-grow" id="cert-stage-desc">
               Pengakuan kompetensi negara (BNSP) untuk kualifikasi Pengembang Web Pratama (Junior Web Developer). Mencakup penguasaan algoritma pemrograman, antarmuka pengguna, struktur data, pemrograman terstruktur, penggunaan library/komponen pre-existing, dan penulisan kode sesuai guidelines.
             </p>
             <button type="button" class="action-btn" id="cert-zoom-btn">
@@ -854,10 +870,10 @@
           <div class="spec-domain-sub">UI Architecture · State · Cross-Platform</div>
         </div>
         <div>
-          <p style="font-size: 0.92rem; color: var(--ink-2); margin-bottom: 0.9rem;">
+          <p class="cert-copy">
             Membangun antarmuka aplikasi web modern dengan pengelolaan <em>global state</em> menggunakan <strong>Next.js &amp; Redux</strong>, <em>slicing</em> presisi dari <strong>Figma</strong> ke <strong>Tailwind CSS / SASS / Bootstrap</strong>, serta pengembangan aplikasi mobile multi-platform menggunakan <strong>Dart &amp; Flutter</strong>.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+          <div class="chip-row">
             <span class="tag-mono">Next.js (SSR)</span>
             <span class="tag-mono">Redux State Management</span>
             <span class="tag-mono">JavaScript (ES6+)</span>
@@ -879,10 +895,10 @@
           <div class="spec-domain-sub">Server Logic · Security · Relational &amp; NoSQL</div>
         </div>
         <div>
-          <p style="font-size: 0.92rem; color: var(--ink-2); margin-bottom: 0.9rem;">
+          <p class="cert-copy">
             Perancangan arsitektur <strong>RESTful API</strong> dengan <strong>Laravel (v10–v13)</strong>, autentikasi berbasis token <strong>JWT</strong>, konfigurasi keamanan <strong>CORS</strong>, optimasi distribusi aset melalui <strong>CDN</strong>, integrasi modul <strong>Odoo ERP</strong>, serta pemodelan skema basis data ternormalisasi.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+          <div class="chip-row">
             <span class="tag-mono">PHP 8.x</span>
             <span class="tag-mono">Laravel 10–13</span>
             <span class="tag-mono">RESTful API</span>
@@ -904,10 +920,10 @@
           <div class="spec-domain-sub">ETL · Visualisasi · Bahasa Kerja</div>
         </div>
         <div>
-          <p style="font-size: 0.92rem; color: var(--ink-2); margin-bottom: 0.9rem;">
+          <p class="cert-copy">
             Pengolahan data dan visualisasi dasbor menggunakan <strong>Power BI &amp; Pentaho Data Integration</strong>, simulasi topologi jaringan di <strong>GNS3</strong>, kontrol versi kolaboratif dengan <strong>Git &amp; GitHub</strong>, serta kemampuan komunikasi profesional dalam Bahasa Indonesia dan Bahasa Inggris (<strong>ETS TOEIC 600</strong>).
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+          <div class="chip-row">
             <span class="tag-mono">Git &amp; GitHub Workflow</span>
             <span class="tag-mono">Power BI</span>
             <span class="tag-mono">Pentaho ETL</span>
@@ -927,14 +943,14 @@
     <section class="ed-section" id="kontak">
       <div class="contact-ledger spotlight-surface" data-reveal>
         <div class="contact-left">
-          <div class="ed-index" style="margin-bottom: 0.75rem;">05 / KOLABORASI &amp; REKRUTMEN</div>
-          <h2 class="ed-title" style="margin-bottom: 1rem;">
+          <div class="ed-index mb-3">05 / KOLABORASI &amp; REKRUTMEN</div>
+          <h2 class="ed-title mb-4">
             Siap Berkontribusi pada <em class="serif-italic">Tim Engineering</em> Anda.
           </h2>
-          <p class="ed-sub" style="margin-bottom: 2rem;">
+          <p class="ed-sub mb-8">
             Terbuka untuk posisi <strong>Full-Stack Web Developer, Front-End Developer (Next.js/React), Back-End Developer (Laravel), maupun Mobile Developer (Flutter)</strong>—baik <em>on-site</em>, <em>hybrid</em>, maupun <em>remote</em>.
           </p>
-          <div class="hero-cta-group" style="margin-bottom: 0;">
+          <div class="hero-cta-group mb-0">
             <button type="button" class="btn-editorial btn-editorial--red" data-open-ats>
               <span>Buka &amp; Cetak CV ATS</span>
               <span aria-hidden="true">→</span>
@@ -963,10 +979,10 @@
             <span class="tag-mono">Buka ↗</span>
           </a>
 
-          <button type="button" class="contact-link-row" data-copy="detimotea@gmail.com" style="text-align: left; width: 100%;">
+          <button type="button" class="contact-link-row contact-copy-btn" data-copy="kconkdeveloper@gmail.com">
             <div>
               <div class="contact-lbl">EMAIL UTAMA (KLIK UNTUK SALIN)</div>
-              <div class="contact-val">detimotea@gmail.com</div>
+              <div class="contact-val">kconkdeveloper@gmail.com</div>
             </div>
             <span class="tag-mono">Salin ⧉</span>
           </button>
@@ -989,7 +1005,7 @@
   <footer class="ed-footer">
     <div class="ed-footer-top">
       <div>
-        <div class="ed-index" style="margin-bottom: 0.65rem;">FULL-STACK WEB &amp; MOBILE DEVELOPER</div>
+        <div class="ed-index mb-3">FULL-STACK WEB &amp; MOBILE DEVELOPER</div>
         <div class="footer-wordmark">
           DAVID <em class="serif-italic">Timoteus.</em>
         </div>
@@ -997,14 +1013,13 @@
 
       <div class="footer-telemetry">
         <div>SUMENEP &amp; MALANG · JAWA TIMUR (GMT+7)</div>
-        <div class="footer-clock" id="wib-clock-footer">--:--:-- WIB</div>
       </div>
     </div>
 
     <div class="ed-footer-grid">
       <div>
         <div class="footer-col-title">Ringkasan Singkat</div>
-        <p style="font-size: 0.88rem; color: var(--ink-2); max-width: 36ch; line-height: 1.65;">
+        <p class="footer-note">
           Lulusan D-IV Sistem Informasi Bisnis Politeknik Negeri Malang (IPK 3.82/4.00) &amp; tersertifikasi BNSP Junior Web Developer. Fokus pada sistem bisnis terukur dengan Laravel, Next.js, Flutter, dan MySQL.
         </p>
       </div>
@@ -1012,8 +1027,8 @@
       <div>
         <div class="footer-col-title">Navigasi Indeks</div>
         <ul class="footer-nav-list">
-          <li><a href="#pengalaman">01. Pengalaman &amp; Pendidikan</a></li>
-          <li><a href="#proyek">02. Indeks Studi Kasus</a></li>
+          <li><a href="#proyek">01. Indeks Studi Kasus</a></li>
+          <li><a href="#pengalaman">02. Pengalaman &amp; Pendidikan</a></li>
           <li><a href="#sertifikasi">03. Arsip Sertifikat Negara</a></li>
           <li><a href="#keahlian">04. Matriks SKKNI &amp; Stack</a></li>
           <li><a href="#kontak">05. Kolaborasi &amp; Kontak</a></li>
@@ -1034,9 +1049,9 @@
         <div class="footer-col-title">Kontrol &amp; Pintasan</div>
         <ul class="footer-nav-list">
           <li><button type="button" id="footer-cmd-btn">Command Palette (⌘K)</button></li>
-          <li><button type="button" data-copy="detimotea@gmail.com">Salin Email: detimotea@gmail.com</button></li>
+          <li><button type="button" data-copy="kconkdeveloper@gmail.com">Salin Email: kconkdeveloper@gmail.com</button></li>
           <li><a href="https://wa.me/6289531840050" target="_blank" rel="noopener">WhatsApp: +62 895-3184-0050 ↗</a></li>
-          <li><a href="#top">Kembali ke Atas ↑</a></li>
+          <li><a href="#main-content">Kembali ke Atas ↑</a></li>
         </ul>
       </div>
     </div>
@@ -1053,13 +1068,13 @@
   <div class="modal-overlay" id="ats-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ats-modal-heading">
     <div class="modal-sheet">
       <div class="modal-bar">
-        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <div class="action-row">
           <span class="ed-index" id="ats-modal-heading">DOKUMEN CV STANDAR ATS</span>
           <button type="button" class="action-btn action-btn--primary" data-ats-lang="en">English (Original PDF)</button>
           <button type="button" class="action-btn" data-ats-lang="id">Bahasa Indonesia</button>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <div class="action-row">
           <a href="assets/docs/David_Timoteus_CV_ATS.pdf" download="David_Timoteus_CV_ATS.pdf" class="action-btn">
             <span>Unduh PDF Asli</span>
             <span aria-hidden="true">↓</span>
@@ -1079,7 +1094,7 @@
         <h1>DAVID TIMOTEUS ARYA BAKTI PAMUNGKAS</h1>
         <div class="ats-contact-line">
           Sumenep, Indonesia | +62 895-3184-0050 |
-          <a href="mailto:detimotea@gmail.com">detimotea@gmail.com</a> |
+          <a href="mailto:kconkdeveloper@gmail.com">kconkdeveloper@gmail.com</a> |
           <a href="https://www.linkedin.com/in/davidtimoteus" target="_blank" rel="noopener">www.linkedin.com/in/davidtimoteus</a> |
           <a href="https://github.com/DavidTimoteus" target="_blank" rel="noopener">github.com/DavidTimoteus</a>
         </div>
@@ -1226,11 +1241,11 @@
       </div>
 
       <!-- INDONESIAN ATS SHEET -->
-      <div class="ats-paper" id="ats-sheet-id" style="display: none;">
+      <div class="ats-paper is-hidden" id="ats-sheet-id">
         <h1>DAVID TIMOTEUS ARYA BAKTI PAMUNGKAS</h1>
         <div class="ats-contact-line">
           Sumenep &amp; Malang, Jawa Timur | +62 895-3184-0050 |
-          <a href="mailto:detimotea@gmail.com">detimotea@gmail.com</a> |
+          <a href="mailto:kconkdeveloper@gmail.com">kconkdeveloper@gmail.com</a> |
           <a href="https://www.linkedin.com/in/davidtimoteus" target="_blank" rel="noopener">www.linkedin.com/in/davidtimoteus</a> |
           <a href="https://github.com/DavidTimoteus" target="_blank" rel="noopener">github.com/DavidTimoteus</a>
         </div>
@@ -1365,13 +1380,13 @@
        FULLSCREEN CERTIFICATE ZOOM MODAL
        ======================================================================== -->
   <div class="modal-overlay" id="zoom-modal-overlay" role="dialog" aria-modal="true" aria-label="Perbesar Dokumen Sertifikat">
-    <div class="modal-sheet" style="max-width: 1080px; text-align: center;">
+    <div class="modal-sheet zoom-sheet">
       <div class="modal-bar">
         <span class="ed-index" id="zoom-modal-caption">PRATINJAU DOKUMEN RESOLUSI TINGGI</span>
         <button type="button" class="action-btn" id="zoom-modal-close">Tutup ✕</button>
       </div>
-      <div style="background: #050405; padding: 0.75rem; border: 1px solid var(--line);">
-        <img id="zoom-modal-img" src="assets/img/certs/bnsp-jwd.webp" alt="Dokumen Sertifikat Resolusi Penuh" style="max-height: 78vh; width: auto; margin-inline: auto;" />
+      <div class="zoom-frame">
+        <img id="zoom-modal-img" class="zoom-image" src="assets/img/certs/bnsp-jwd.webp" alt="Dokumen Sertifikat Resolusi Penuh" />
       </div>
     </div>
   </div>
@@ -1382,15 +1397,15 @@
   <div class="modal-overlay" id="cmd-modal-overlay" role="dialog" aria-modal="true" aria-label="Menu Navigasi Cepat Command Palette">
     <div class="cmd-sheet">
       <div class="cmd-input-wrap">
-        <span style="color: var(--red-bright); font-family: var(--font-mono); font-weight: 700;">&gt;_</span>
+        <span class="cmd-prompt">&gt;_</span>
         <input
           type="text"
           id="cmd-search-input"
           class="cmd-input"
-          placeholder="Cari aksi cepat: CV ATS, Motaris, Sertifikat BNSP, Tema, Email..."
+          placeholder="Cari aksi cepat: CV ATS, MyDuit, Sertifikat BNSP, Tema, Email..."
           autocomplete="off"
         />
-        <button type="button" class="action-btn" id="cmd-close-btn" style="padding: 0.25rem 0.55rem; font-size: 0.68rem;">ESC</button>
+        <button type="button" class="action-btn cmd-esc" id="cmd-close-btn">ESC</button>
       </div>
       <div class="cmd-list" id="cmd-list" role="listbox"></div>
     </div>
@@ -1399,6 +1414,7 @@
   <!-- Clipboard Notification Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">Tersalin ke papan klip</div>
 
+  <script src="assets/data/site-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
